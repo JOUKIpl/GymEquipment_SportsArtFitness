@@ -40,7 +40,7 @@ const App: React.FC = () => {
     });
 
     return sortedMachines;
-  }, [selectedCategory, MACHINES]);
+  }, [selectedCategory]);
 
   return (
     <div className="min-h-screen bg-gray-900 text-gray-200 font-sans p-4 sm:p-8">
@@ -57,21 +57,35 @@ const App: React.FC = () => {
         <main>
           <nav className="mb-10 p-2 bg-gray-800/50 border border-gray-700 rounded-xl">
             <ul className="flex flex-wrap justify-center gap-2">
-              {MUSCLE_CATEGORIES.map(category => (
-                <li key={category}>
-                  <button
-                    onClick={() => setSelectedCategory(category)}
-                    className={`px-4 py-2 text-sm sm:text-base font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900 focus:ring-green-500 ${
-                      selectedCategory === category
-                        ? 'bg-green-600 text-white shadow-lg'
-                        : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-                    }`}
-                    aria-pressed={selectedCategory === category}
-                  >
-                    {category}
-                  </button>
-                </li>
-              ))}
+              {MUSCLE_CATEGORIES.map(category => {
+                const isSpecialCategory = category === 'Ławki' || category === 'Multi';
+                const isSelected = selectedCategory === category;
+
+                const baseClasses = 'px-4 py-2 text-sm sm:text-base font-semibold rounded-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-900';
+                
+                let colorClasses = '';
+                if (isSpecialCategory) {
+                    colorClasses = isSelected
+                        ? 'bg-red-600 text-white shadow-lg focus:ring-red-500'
+                        : 'bg-red-800 text-gray-300 hover:bg-red-700 focus:ring-red-500';
+                } else {
+                    colorClasses = isSelected
+                        ? 'bg-green-600 text-white shadow-lg focus:ring-green-500'
+                        : 'bg-gray-700 text-gray-300 hover:bg-gray-600 focus:ring-green-500';
+                }
+                
+                return (
+                  <li key={category}>
+                    <button
+                      onClick={() => setSelectedCategory(category)}
+                      className={`${baseClasses} ${colorClasses}`}
+                      aria-pressed={isSelected}
+                    >
+                      {category}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
