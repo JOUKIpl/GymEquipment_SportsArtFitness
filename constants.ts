@@ -94,7 +94,7 @@ export const MACHINES: Machine[] = [
     code: 'P831',
     name: 'Abdominal Crunch',
     series: 'Seria Performance',
-    muscles: ['Ławki'],
+    muscles: ['Brzuch'],
     link: `${BASE_URL}/sprzet-silowy/performance-line/p731-1/`,
     imageUrl: `${BASE_URL}/site/assets/files/6897/p831_abdominal_crunch-1000x667_300-1.400x400.jpg`,
   },

@@ -14,7 +14,7 @@ const App: React.FC = () => {
       machinesToDisplay = MACHINES;
     } else {
       machinesToDisplay = MACHINES.filter(machine =>
-        machine.muscles.includes(selectedCategory) || machine.muscles.includes('Multi')
+        machine.muscles.includes(selectedCategory)
       );
     }
 
