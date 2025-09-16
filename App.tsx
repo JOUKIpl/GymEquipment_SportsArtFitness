@@ -7,12 +7,39 @@ const App: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('Wszystkie');
 
   const filteredMachines = useMemo(() => {
+    const machinesToEnd = ['P871', 'MS-101', 'A966', 'A967'];
+
+    let machinesToDisplay;
     if (selectedCategory === 'Wszystkie') {
-      return MACHINES;
+      machinesToDisplay = MACHINES;
+    } else {
+      machinesToDisplay = MACHINES.filter(machine =>
+        machine.muscles.includes(selectedCategory) || machine.muscles.includes('Multi')
+      );
     }
-    return MACHINES.filter(machine =>
-      machine.muscles.includes(selectedCategory) || machine.muscles.includes('Multi')
-    );
+
+    // Exclude specific machines from 'Ławki' category
+    if (selectedCategory === 'Ławki') {
+      machinesToDisplay = machinesToDisplay.filter(machine => !machinesToEnd.includes(machine.code));
+    }
+
+    // Create a copy to sort, avoiding mutation of the original array
+    const sortedMachines = [...machinesToDisplay];
+
+    sortedMachines.sort((a, b) => {
+      const aIsSpecial = machinesToEnd.includes(a.code);
+      const bIsSpecial = machinesToEnd.includes(b.code);
+
+      if (aIsSpecial && !bIsSpecial) {
+        return 1; // a comes after b
+      }
+      if (!aIsSpecial && bIsSpecial) {
+        return -1; // a comes before b
+      }
+      return 0; // maintain original relative order
+    });
+
+    return sortedMachines;
   }, [selectedCategory, MACHINES]);
 
   return (
@@ -20,7 +47,7 @@ const App: React.FC = () => {
       <div className="max-w-7xl mx-auto">
         <header className="text-center mb-10">
           <h1 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-teal-500 mb-2">
-            Katalog Sprzętu Siłowego
+            Katalog Sprzętu SportsArtFitness
           </h1>
           <p className="text-lg text-gray-400">
             Wybierz grupę mięśniową, aby wyświetlić dedykowany sprzęt.
