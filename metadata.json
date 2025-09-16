@@ -1,0 +1,5 @@
+{
+  "name": "Gym Equipment Catalog - SportsArtFitness",
+  "description": "An interactive catalog of gym equipment, allowing users to filter machines by the targeted muscle group.",
+  "requestFramePermissions": []
+}
